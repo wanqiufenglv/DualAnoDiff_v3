@@ -1,0 +1,21 @@
+CUDA_VISIBLE_DEVICES=5 python inference_test_tempt.py screw manipulated_front \
+  --pretrained_model_name_or_path /code/DualAnoDiff/DualAnoDiff_v2/stable-diffusion-v1-5 \
+  --lora_dir /code/DualAnoDiff/DualAnoDiff_v2/bcm-dual-interrelated_diff/bcm_all_generate/screw/manipulated_front/checkpoint-2000 \
+  --instance_data_dir /code/DualAnoDiff/DualAnoDiff_v2/datasets/screw/test/manipulated_front \
+  --condition_data_dir /code/DualAnoDiff/DualAnoDiff_v2/datasets/screw/ground_truth/manipulated_front \
+  --output_dir /code/DualAnoDiff/DualAnoDiff_v2/bcm-dual-interrelated_diff/generate_data/screw/manipulated_front_composite \
+  --num_images 5 \
+  --num_inference_steps 50 \
+  --guidance_scale 1.0 \
+  --condition_refresh_interval 1 \
+  --use_all_conditions \
+  --condition_mode dilated_masked_anomaly \
+  --mask_dilate 0 \
+  --binarize_fg \
+  --fg_threshold 128 \
+  --fg_source gt_mask \
+  --fg_mask_dilate 0 \
+  --composite_output \
+  --composite_dilate 0 \
+  --start_index 0 \
+  --seed 42

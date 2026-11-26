@@ -1,0 +1,11 @@
+﻿{
+  "sd_model_dir": "/app/DualAnoDiff_v2/stable-diffusion-v1-5",
+  "u2net_root": "/app/DualAnoDiff_v2/U-2-Net-master",
+  "jobs_root": "/app/DualAnoDiff_v2/jobs",
+  "python_executable": "python",
+  "default_device": "cuda:1",
+  "branch_roots": {
+    "dual": "/app/DualAnoDiff_v2/dual-interrelated_diff",
+    "bcm": "/app/DualAnoDiff_v2/bcm-dual-interrelated_diff"
+  }
+}

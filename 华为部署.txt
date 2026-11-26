@@ -1,0 +1,46 @@
+
+#######图生图部署########################
+docker run -it --name dualanodiff \
+  --network host \
+  --ipc host \
+  --shm-size 32g \
+  --privileged=true \
+  -e LD_LIBRARY_PATH=/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:${LD_LIBRARY_PATH} \
+  -v /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro \
+  -v /usr/local/dcmi:/usr/local/dcmi:ro \
+  -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi:ro \
+  -v /etc/ascend_install.info:/etc/ascend_install.info:ro \
+  -v /etc/vnpu.cfg:/etc/vnpu.cfg:ro \
+  -v /data/share1/liuping/DualAnoDiff_v2:/code/DualAnoDiff_v2 \
+  -w /code/DualAnoDiff_v2 \
+  dualanodiff:v20260825 \
+  bash
+
+# 进入容器
+docker exec dualanodiff bash
+
+# 2. 进项目目录
+cd /code/DualAnoDiff_v2/bcm-dual-interrelated_diff_ascend
+
+# 3. 用 fp32 跑（bf16 会 dtype 报错）
+bash start_ascend_910b2.sh
+
+#########################视频与书籍数据处理#############################
+docker load -i video_book_data_process.tar
+docker run -it --name data_process \
+  --network host \
+  --ipc host \
+  --shm-size 16g \
+  --privileged=true \
+  -e LD_LIBRARY_PATH=/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:${LD_LIBRARY_PATH} \
+  -v /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro \
+  -v /usr/local/dcmi:/usr/local/dcmi:ro \
+  -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi:ro \
+  -v /etc/ascend_install.info:/etc/ascend_install.info:ro \
+  -v /etc/vnpu.cfg:/etc/vnpu.cfg:ro \
+  -v /data/share1/liuping/video_qa:/code/video_qa \
+  -w /code/video_qa \
+  video_book_data_process:v20260826 \
+  bash
+
+docker exec -it  data_process bash

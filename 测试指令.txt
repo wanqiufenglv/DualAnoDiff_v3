@@ -1,0 +1,65 @@
+
+
+OBJECT_NAME=screw \
+ANOMALY_NAME=manipulated_front \
+GENERATED_DATA_PATH=/code/DualAnoDiff/DualAnoDiff_v2/bcm-dual-interrelated_diff/generate_data \
+MVTEC_PATH=/code/DualAnoDiff/DualAnoDiff_v2/datasets \
+SAVE_PATH=/code/DualAnoDiff/DualAnoDiff_v2/eval/checkpoints/localization_single \
+GPU_ID=1 \
+bash train-localization-single-gpu.sh
+
+cp /code/DualAnoDiff/DualAnoDiff_v2/eval/checkpoints/localization_single/screw_manipulated_front.pckl \
+   /code/DualAnoDiff/DualAnoDiff_v2/eval/checkpoints/localization_single/screw.pckl
+
+OBJECT_NAME=screw \
+ANOMALY_NAME=manipulated_front \
+MVTEC_PATH=/code/DualAnoDiff/DualAnoDiff_v2/datasets \
+CHECKPOINT_PATH=/code/DualAnoDiff/DualAnoDiff_v2/eval/checkpoints/localization_single \
+RESULT_DIR=/code/DualAnoDiff/DualAnoDiff_v2/eval/result_single_gpu \
+GPU_ID=1 \
+bash test-localization-single-gpu.sh
+
+
+AUROC-I: 0.9984756097560975
+AP-I: 0.9963235294117647
+f1_max-I: 0.9696969647015611
+AUROC-P: 0.9472100137523175
+AP-P: 0.46584367047412983
+f1_max-P: 0.5212083218123752
+PRO-P: 0.9099256214046569
+
+
+
+
+modelscope download --model Qwen/Qwen3-VL-32B-Instruct --local_dir ./Qwen3_VL_32BInstruct
+
+ASCEND_RT_VISIBLE_DEVICES=0 \
+NPU_VISIBLE_DEVICES=0 \
+DUALANODIFF_DEVICE_BACKEND=npu \
+python train-localization-single.py \
+  --sample_name screw \
+  --anomaly_name manipulated_front \
+  --generated_data_path /code/DualAnoDiff_v2/bcm-dual-interrelated_diff_ascend/generate_data \
+  --mvtec_path /code/DualAnoDiff_v2/datasets \
+  --save_path /code/DualAnoDiff_v2/eval/checkpoints/localization_single_npu \
+  --device npu:0
+
+cp /code/DualAnoDiff_v2/eval/checkpoints/localization_single_npu/screw_manipulated_front.pckl \
+   /code/DualAnoDiff_v2/eval/checkpoints/localization_single_npu/screw.pckl
+
+OBJECT_NAME=screw \
+ANOMALY_NAME=manipulated_front \
+MVTEC_PATH=/code/DualAnoDiff_v2/datasets \
+CHECKPOINT_PATH=/code/DualAnoDiff_v2/eval/checkpoints/localization_single_npu \
+RESULT_DIR=/code/DualAnoDiff_v2/eval/result_single_npu \
+DEVICE_ID=0 \
+bash test_localization_single_ascend_910b2.sh
+
+
+AUROC-I: 0.9070121951219512
+AP-I: 0.8377267697580197
+f1_max-I: 0.812499995
+AUROC-P: 0.9794538675205084
+AP-P: 0.4199270526990076
+f1_max-P: 0.46333549143040487
+PRO-P: 0.9508354827364054
